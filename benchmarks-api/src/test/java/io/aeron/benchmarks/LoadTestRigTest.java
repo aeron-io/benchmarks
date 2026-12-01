@@ -48,20 +48,24 @@ class LoadTestRigTest
     private final MessageTransceiver messageTransceiver = spy(
         new MessageTransceiver(clock, histogram)
         {
+            @Override
             public void init(final Configuration configuration)
             {
             }
 
+            @Override
             public void destroy()
             {
             }
 
+            @Override
             public int send(
                 final int numberOfMessages, final int messageLength, final long timestamp, final long checksum)
             {
                 return numberOfMessages;
             }
 
+            @Override
             public void receive()
             {
                 onMessageReceived(1, CHECKSUM);

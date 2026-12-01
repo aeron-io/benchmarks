@@ -47,16 +47,19 @@ public final class InMemoryMessageTransceiver extends MessageTransceiver
         super(clock, histogram);
     }
 
+    @Override
     public void init(final Configuration configuration)
     {
         fill(messages, 0L);
     }
 
+    @Override
     public void destroy()
     {
         fill(messages, 0L);
     }
 
+    @Override
     public int send(final int numberOfMessages, final int messageLength, final long timestamp, final long checksum)
     {
         final long[] messages = this.messages;
@@ -85,6 +88,7 @@ public final class InMemoryMessageTransceiver extends MessageTransceiver
         return (n - 1) * (1 + PADDING);
     }
 
+    @Override
     public void receive()
     {
         final long checksumOffset = offset(receiveIndex + 1);

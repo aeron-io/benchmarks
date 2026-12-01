@@ -101,6 +101,7 @@ public final class EchoNode implements AutoCloseable, Runnable
         });
     }
 
+    @Override
     public void run()
     {
         awaitConnected(
@@ -132,6 +133,7 @@ public final class EchoNode implements AutoCloseable, Runnable
         }
     }
 
+    @Override
     public void close()
     {
         closeAll(subscription);

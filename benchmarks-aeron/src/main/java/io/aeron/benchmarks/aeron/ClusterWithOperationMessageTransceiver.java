@@ -37,6 +37,7 @@ public class ClusterWithOperationMessageTransceiver extends ClusterMessageTransc
         System.out.println("running our ClusterWithOperationMessageTransceiver");
     }
 
+    @Override
     public void init(final Configuration configuration) throws Exception
     {
         super.init(configuration);
@@ -61,6 +62,7 @@ public class ClusterWithOperationMessageTransceiver extends ClusterMessageTransc
         thread.start();
     }
 
+    @Override
     public void destroy()
     {
         super.destroy();

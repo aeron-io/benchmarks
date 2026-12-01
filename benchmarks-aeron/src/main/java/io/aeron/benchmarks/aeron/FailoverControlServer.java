@@ -100,6 +100,7 @@ public final class FailoverControlServer implements AutoCloseable
         thread.start();
     }
 
+    @Override
     public void close()
     {
         thread.interrupt();

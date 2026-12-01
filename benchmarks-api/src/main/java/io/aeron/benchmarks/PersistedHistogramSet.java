@@ -136,6 +136,7 @@ public final class PersistedHistogramSet implements AutoCloseable
         }
     }
 
+    @Override
     public void close() throws Exception
     {
         for (final PersistedHistogram histogram : histograms.values())

@@ -39,19 +39,23 @@ public final class EchoClusteredService implements ClusteredService
         this.snapshotSize = snapshotSize;
     }
 
+    @Override
     public void onStart(final Cluster cluster, final Image snapshotImage)
     {
         idleStrategy = cluster.idleStrategy();
     }
 
+    @Override
     public void onSessionOpen(final ClientSession session, final long timestamp)
     {
     }
 
+    @Override
     public void onSessionClose(final ClientSession session, final long timestamp, final CloseReason closeReason)
     {
     }
 
+    @Override
     public void onSessionMessage(
         final ClientSession session,
         final long timestamp,
@@ -73,10 +77,12 @@ public final class EchoClusteredService implements ClusteredService
         }
     }
 
+    @Override
     public void onTimerEvent(final long correlationId, final long timestamp)
     {
     }
 
+    @Override
     public void onTakeSnapshot(final ExclusivePublication snapshotPublication)
     {
         final MutableDirectBuffer buffer = new UnsafeBuffer(new byte[snapshotPublication.maxPayloadLength()]);
@@ -97,10 +103,12 @@ public final class EchoClusteredService implements ClusteredService
         }
     }
 
+    @Override
     public void onRoleChange(final Cluster.Role newRole)
     {
     }
 
+    @Override
     public void onTerminate(final Cluster cluster)
     {
     }

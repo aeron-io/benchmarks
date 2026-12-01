@@ -80,6 +80,7 @@ public final class EchoMessageTransceiver extends MessageTransceiver
         this.ownsAeronClient = ownsAeronClient;
     }
 
+    @Override
     public void init(final Configuration configuration)
     {
         logsDir = configuration.logsDir();
@@ -99,6 +100,7 @@ public final class EchoMessageTransceiver extends MessageTransceiver
             SystemNanoClock.INSTANCE);
     }
 
+    @Override
     public void destroy()
     {
         final String prefix = "echo-client-";
@@ -114,11 +116,13 @@ public final class EchoMessageTransceiver extends MessageTransceiver
         }
     }
 
+    @Override
     public int send(final int numberOfMessages, final int messageLength, final long timestamp, final long checksum)
     {
         return messageSender.send(numberOfMessages, messageLength, timestamp, checksum);
     }
 
+    @Override
     public void receive()
     {
         subscription.poll(dataHandler, FRAGMENT_LIMIT);
