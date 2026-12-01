@@ -25,21 +25,25 @@ public final class DummyMessageTransceiver extends MessageTransceiver
         super(clock, valueRecorder);
     }
 
+    @Override
     public void init(final Configuration configuration) throws Exception
     {
         throw new UnsupportedOperationException();
     }
 
+    @Override
     public void destroy() throws Exception
     {
         throw new UnsupportedOperationException();
     }
 
+    @Override
     public int send(final int numberOfMessages, final int messageLength, final long timestamp, final long checksum)
     {
         throw new UnsupportedOperationException();
     }
 
+    @Override
     public void receive()
     {
         throw new UnsupportedOperationException();

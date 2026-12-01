@@ -50,6 +50,7 @@ public final class SinglePersistedHistogram implements PersistedHistogram
      * @param outputValueUnitScalingRatio the scaling factor by which to divide histogram recorded values units in
      *                                    output.
      */
+    @Override
     public void outputPercentileDistribution(final PrintStream printStream, final double outputValueUnitScalingRatio)
     {
         histogram.outputPercentileDistribution(printStream, outputValueUnitScalingRatio);
@@ -69,6 +70,7 @@ public final class SinglePersistedHistogram implements PersistedHistogram
      * @throws IllegalArgumentException if {@code namePrefix} is blank.
      * @throws IOException              if IO error occurs.
      */
+    @Override
     public Path saveToFile(final Path outputDirectory, final String namePrefix, final Status status) throws IOException
     {
         requireNonNull(outputDirectory);
@@ -85,6 +87,7 @@ public final class SinglePersistedHistogram implements PersistedHistogram
     /**
      * {@inheritDoc}
      */
+    @Override
     public ValueRecorder valueRecorder()
     {
         return histogram;
@@ -93,6 +96,7 @@ public final class SinglePersistedHistogram implements PersistedHistogram
     /**
      * {@inheritDoc}
      */
+    @Override
     public void reset()
     {
         histogram.reset();
@@ -101,6 +105,7 @@ public final class SinglePersistedHistogram implements PersistedHistogram
     /**
      * {@inheritDoc}
      */
+    @Override
     public void close()
     {
     }

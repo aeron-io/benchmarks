@@ -259,6 +259,7 @@ class FailoverTestRigTest
             this.failoverControlServer = failoverControlServer;
         }
 
+        @Override
         public void close()
         {
             CloseHelper.closeAll(
@@ -283,6 +284,7 @@ class FailoverTestRigTest
             this.aeronClusterContext = aeronClusterContext;
         }
 
+        @Override
         public void close()
         {
             mediaDriver.close();

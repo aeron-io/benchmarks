@@ -104,6 +104,7 @@ class KafkaEmbeddedCluster implements AutoCloseable
         return new KafkaConfig(props);
     }
 
+    @Override
     public void close()
     {
         kafka.shutdown();

@@ -33,6 +33,7 @@ public final class ArchivingMediaDriver implements AutoCloseable
         this.archive = archive;
     }
 
+    @Override
     public void close()
     {
         CloseHelper.closeAll(archive, driver);

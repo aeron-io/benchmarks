@@ -86,6 +86,7 @@ public final class LiveReplayMessageTransceiver extends MessageTransceiver
         this.ownsArchiveClient = ownsArchiveClient;
     }
 
+    @Override
     public void init(final Configuration configuration)
     {
         logsDir = configuration.logsDir();
@@ -113,6 +114,7 @@ public final class LiveReplayMessageTransceiver extends MessageTransceiver
         image = subscription.imageAtIndex(0);
     }
 
+    @Override
     public void destroy()
     {
         final String prefix = "live-replay-client-";
@@ -128,11 +130,13 @@ public final class LiveReplayMessageTransceiver extends MessageTransceiver
         }
     }
 
+    @Override
     public int send(final int numberOfMessages, final int messageLength, final long timestamp, final long checksum)
     {
         return messageSender.send(numberOfMessages, messageLength, timestamp, checksum);
     }
 
+    @Override
     public void receive()
     {
         final int fragments = image.poll(dataHandler, FRAGMENT_LIMIT);

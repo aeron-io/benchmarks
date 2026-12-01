@@ -122,6 +122,7 @@ public final class FailoverControlClient implements AutoCloseable
         }
     }
 
+    @Override
     public void close() throws Exception
     {
         channel.close();

@@ -53,6 +53,7 @@ final class GrpcConfig
             .forAddress(new InetSocketAddress(getServerHost(), getServerPort()))
             .localSocketPicker(new NettyChannelBuilder.LocalSocketPicker()
             {
+                @Override
                 public SocketAddress createSocketAddress(final SocketAddress remoteAddress, final Attributes attrs)
                 {
                     return new InetSocketAddress(getClientHost(), getClientPort());

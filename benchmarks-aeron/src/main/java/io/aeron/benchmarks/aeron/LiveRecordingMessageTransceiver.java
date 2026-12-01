@@ -97,6 +97,7 @@ public final class LiveRecordingMessageTransceiver extends MessageTransceiver im
         this.ownsArchiveClient = ownsArchiveClient;
     }
 
+    @Override
     public void init(final Configuration configuration)
     {
         logsDir = configuration.logsDir();
@@ -131,6 +132,7 @@ public final class LiveRecordingMessageTransceiver extends MessageTransceiver im
         image = subscription.imageAtIndex(0);
     }
 
+    @Override
     public void destroy()
     {
         final String prefix = "live-recording-client-";
@@ -150,11 +152,13 @@ public final class LiveRecordingMessageTransceiver extends MessageTransceiver im
         }
     }
 
+    @Override
     public int send(final int numberOfMessages, final int messageLength, final long timestamp, final long checksum)
     {
         return messageSender.send(numberOfMessages, messageLength, timestamp, checksum);
     }
 
+    @Override
     public void receive()
     {
         if (recordingPositionConsumed == recordingPosition)
@@ -173,6 +177,7 @@ public final class LiveRecordingMessageTransceiver extends MessageTransceiver im
         }
     }
 
+    @Override
     public ControlledFragmentHandler.Action onFragment(
         final DirectBuffer buffer, final int offset, final int length, final Header header)
     {
@@ -198,6 +203,7 @@ public final class LiveRecordingMessageTransceiver extends MessageTransceiver im
             this.messageTransceiver = messageTransceiver;
         }
 
+        @Override
         public void onStart(
             final long recordingId,
             final long startPosition,
@@ -208,6 +214,7 @@ public final class LiveRecordingMessageTransceiver extends MessageTransceiver im
         {
         }
 
+        @Override
         public void onProgress(final long recordingId, final long startPosition, final long position)
         {
             if (recordingId == messageTransceiver.recordingId)
@@ -221,6 +228,7 @@ public final class LiveRecordingMessageTransceiver extends MessageTransceiver im
             }
         }
 
+        @Override
         public void onStop(final long recordingId, final long startPosition, final long stopPosition)
         {
             if (recordingId == messageTransceiver.recordingId)

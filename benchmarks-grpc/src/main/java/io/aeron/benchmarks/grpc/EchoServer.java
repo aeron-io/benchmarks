@@ -44,6 +44,7 @@ public class EchoServer implements AutoCloseable
         System.out.println(Instant.now() + " [gRPC] server started, listening on: " + server.getListenSockets());
     }
 
+    @Override
     public void close() throws Exception
     {
         System.out.println(Instant.now() + " [gRPC] shutting down server...");

@@ -39,6 +39,7 @@ class LiveReplayTest extends
     private File archiveDir;
 
     @BeforeEach
+    @Override
     void before()
     {
         setProperty(AeronArchive.Configuration.CONTROL_CHANNEL_PROP_NAME,
@@ -49,6 +50,7 @@ class LiveReplayTest extends
     }
 
     @AfterEach
+    @Override
     void after()
     {
         clearProperty(AeronArchive.Configuration.CONTROL_CHANNEL_PROP_NAME);
@@ -57,12 +59,14 @@ class LiveReplayTest extends
         IoUtil.delete(archiveDir, true);
     }
 
+    @Override
     protected ArchiveNode createNode(
         final AtomicBoolean running, final ArchivingMediaDriver archivingMediaDriver, final AeronArchive aeronArchive)
     {
         return new ArchiveNode(running, archivingMediaDriver, aeronArchive, false);
     }
 
+    @Override
     protected ArchivingMediaDriver createDriver()
     {
         final ArchivingMediaDriver driver = launchArchiveWithEmbeddedDriver();
@@ -70,16 +74,19 @@ class LiveReplayTest extends
         return driver;
     }
 
+    @Override
     protected AeronArchive connectToDriver()
     {
         return connect(new AeronArchive.Context().errorHandler(new RethrowingErrorHandler()));
     }
 
+    @Override
     protected Class<LiveReplayMessageTransceiver> messageTransceiverClass()
     {
         return LiveReplayMessageTransceiver.class;
     }
 
+    @Override
     protected LiveReplayMessageTransceiver createMessageTransceiver(
         final NanoClock nanoClock,
         final ValueRecorder valueRecorder,

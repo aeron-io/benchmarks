@@ -419,6 +419,7 @@ public final class Configuration
         return outputFileNamePrefix;
     }
 
+    @Override
     public String toString()
     {
         return "Configuration{" +

@@ -94,12 +94,14 @@ public class LoggingPersistedHistogram implements PersistedHistogram
         BackgroundLogger.INSTANCE.syncRegister(state);
     }
 
+    @Override
     public void outputPercentileDistribution(final PrintStream printStream, final double outputValueUnitScalingRatio)
     {
         final Histogram histogram = BackgroundLogger.INSTANCE.syncAggregate(state);
         histogram.outputPercentileDistribution(printStream, outputValueUnitScalingRatio);
     }
 
+    @Override
     public Path saveToFile(final Path outputDirectory, final String namePrefix, final Status status) throws IOException
     {
         requireNonNull(outputDirectory);
@@ -170,11 +172,13 @@ public class LoggingPersistedHistogram implements PersistedHistogram
         return result;
     }
 
+    @Override
     public ValueRecorder valueRecorder()
     {
         return recorder;
     }
 
+    @Override
     public void reset()
     {
         BackgroundLogger.INSTANCE.syncReset(state);
@@ -183,6 +187,7 @@ public class LoggingPersistedHistogram implements PersistedHistogram
     /**
      * Releases resources without writing anything. Safe to call after {@link #saveToFile} — will be a no-op.
      */
+    @Override
     public void close()
     {
         BackgroundLogger.INSTANCE.syncDeregister(state);

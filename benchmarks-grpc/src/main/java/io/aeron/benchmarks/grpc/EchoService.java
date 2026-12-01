@@ -20,21 +20,25 @@ import org.agrona.LangUtil;
 
 class EchoService extends EchoBenchmarksGrpc.EchoBenchmarksImplBase
 {
+    @Override
     public void echo(final EchoMessage request, final StreamObserver<EchoMessage> responseObserver)
     {
         responseObserver.onNext(request);
         responseObserver.onCompleted();
     }
 
+    @Override
     public StreamObserver<EchoMessage> echoStream(final StreamObserver<EchoMessage> responseObserver)
     {
         return new StreamObserver<EchoMessage>()
         {
+            @Override
             public void onNext(final EchoMessage message)
             {
                 responseObserver.onNext(message);
             }
 
+            @Override
             public void onError(final Throwable t)
             {
                 t.printStackTrace();
@@ -42,6 +46,7 @@ class EchoService extends EchoBenchmarksGrpc.EchoBenchmarksImplBase
                 LangUtil.rethrowUnchecked(t);
             }
 
+            @Override
             public void onCompleted()
             {
                 responseObserver.onCompleted();

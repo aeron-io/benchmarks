@@ -127,6 +127,7 @@ public final class ReplayNode implements AutoCloseable, Runnable
         });
     }
 
+    @Override
     public void run()
     {
         awaitConnected(
@@ -160,6 +161,7 @@ public final class ReplayNode implements AutoCloseable, Runnable
         }
     }
 
+    @Override
     public void close()
     {
         closeAll(subscription);
