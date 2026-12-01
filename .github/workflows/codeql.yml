@@ -9,6 +9,7 @@ on:
     types: [opened, synchronize]
     branches:
       - master
+      - codeql-setup
 
 concurrency:
   group: codeql-${{ github.workflow }}-${{ github.ref }}
