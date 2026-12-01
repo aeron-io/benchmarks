@@ -46,6 +46,7 @@ public class StreamingMessageTransceiver extends MessageTransceiver
         super(clock, valueRecorder);
     }
 
+    @Override
     public void init(final Configuration configuration)
     {
         serverChannel = getServerChannel();
@@ -66,17 +67,20 @@ public class StreamingMessageTransceiver extends MessageTransceiver
 
         final StreamObserver<EchoMessage> responseObserver = new StreamObserver<EchoMessage>()
         {
+            @Override
             public void onNext(final EchoMessage response)
             {
                 onMessageReceived(response.getTimestamp(), response.getChecksum());
             }
 
+            @Override
             public void onError(final Throwable t)
             {
                 t.printStackTrace();
                 LangUtil.rethrowUnchecked(t);
             }
 
+            @Override
             public void onCompleted()
             {
             }
@@ -99,6 +103,7 @@ public class StreamingMessageTransceiver extends MessageTransceiver
         }
     }
 
+    @Override
     public void destroy() throws Exception
     {
         try
@@ -123,6 +128,7 @@ public class StreamingMessageTransceiver extends MessageTransceiver
         }
     }
 
+    @Override
     public int send(final int numberOfMessages, final int length, final long timestamp, final long checksum)
     {
         final ClientCallStreamObserver<EchoMessage> requestObserver = this.requestObserver;
@@ -145,6 +151,7 @@ public class StreamingMessageTransceiver extends MessageTransceiver
         return count;
     }
 
+    @Override
     public void receive()
     {
     }

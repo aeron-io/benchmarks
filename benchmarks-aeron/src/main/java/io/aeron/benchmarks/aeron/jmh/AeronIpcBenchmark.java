@@ -143,6 +143,7 @@ public class AeronIpcBenchmark
             this.responseQueues = responseQueues;
         }
 
+        @Override
         public void run()
         {
             while (!subscription.isConnected())
@@ -166,6 +167,7 @@ public class AeronIpcBenchmark
             }
         }
 
+        @Override
         public void onFragment(final DirectBuffer buffer, final int offset, final int length, final Header header)
         {
             final int value = buffer.getInt(offset);

@@ -72,6 +72,7 @@ public class ClusterMessageTransceiver extends MessageTransceiver implements Egr
         this.aeronClusterContext = aeronClusterContext.egressListener(this).clone();
     }
 
+    @Override
     public void init(final Configuration configuration) throws Exception
     {
         logsDir = configuration.logsDir();
@@ -93,6 +94,7 @@ public class ClusterMessageTransceiver extends MessageTransceiver implements Egr
         }
     }
 
+    @Override
     public void destroy()
     {
         if (null != aeronCluster)
@@ -106,6 +108,7 @@ public class ClusterMessageTransceiver extends MessageTransceiver implements Egr
         CloseHelper.closeAll(aeronCluster, mediaDriver);
     }
 
+    @Override
     public int send(final int numberOfMessages, final int messageLength, final long timestamp, final long checksum)
     {
         if (USE_TRY_CLAIM)
@@ -118,11 +121,13 @@ public class ClusterMessageTransceiver extends MessageTransceiver implements Egr
         }
     }
 
+    @Override
     public void receive()
     {
         aeronCluster.pollEgress();
     }
 
+    @Override
     public void onMessage(
         final long clusterSessionId,
         final long timestamp,
@@ -136,6 +141,7 @@ public class ClusterMessageTransceiver extends MessageTransceiver implements Egr
         onMessageReceived(msgTimestamp, checksum);
     }
 
+    @Override
     public void onSessionEvent(
         final long correlationId,
         final long clusterSessionId,

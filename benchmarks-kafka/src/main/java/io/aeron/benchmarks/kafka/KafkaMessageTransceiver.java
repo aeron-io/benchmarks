@@ -88,6 +88,7 @@ public class KafkaMessageTransceiver extends MessageTransceiver
         super(clock, valueRecorder);
     }
 
+    @Override
     public void init(final Configuration configuration)
     {
         createTopic(configuration);
@@ -150,6 +151,7 @@ public class KafkaMessageTransceiver extends MessageTransceiver
         maxInFlightMessages = getMaxInFlightMessages();
     }
 
+    @Override
     public void destroy()
     {
         if (null != consumer)
@@ -164,6 +166,7 @@ public class KafkaMessageTransceiver extends MessageTransceiver
         }
     }
 
+    @Override
     public int send(final int numberOfMessages, final int messageLength, final long timestamp, final long checksum)
     {
         final AtomicInteger outstandingRequests = this.outstandingRequests;
@@ -228,6 +231,7 @@ public class KafkaMessageTransceiver extends MessageTransceiver
         return null;
     }
 
+    @Override
     public void receive()
     {
         final ConsumerRecords<byte[], byte[]> records = consumer.poll(POLL_TIMEOUT);

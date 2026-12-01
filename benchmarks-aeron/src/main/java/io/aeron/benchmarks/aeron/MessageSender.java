@@ -88,6 +88,7 @@ public abstract class MessageSender
             super(publication, idleStrategy, numReceivers);
         }
 
+        @Override
         public int send(
             final int numberOfMessages,
             final int messageLength,
@@ -133,6 +134,7 @@ public abstract class MessageSender
             super(publication, idleStrategy, numReceivers);
         }
 
+        @Override
         public int send(
             final int numberOfMessages,
             final int messageLength,

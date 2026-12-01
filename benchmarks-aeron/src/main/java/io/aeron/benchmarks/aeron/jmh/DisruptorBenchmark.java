@@ -121,6 +121,7 @@ public class DisruptorBenchmark
             this.responseQueues = responseQueues;
         }
 
+        @Override
         public void onEvent(final Message event, final long sequence, final boolean endOfBatch)
         {
             final int value = event.value;
@@ -136,11 +137,13 @@ public class DisruptorBenchmark
             event.value = -1;
         }
 
+        @Override
         public void onStart()
         {
             startLatch.countDown();
         }
 
+        @Override
         public void onShutdown()
         {
             stopLatch.countDown();
