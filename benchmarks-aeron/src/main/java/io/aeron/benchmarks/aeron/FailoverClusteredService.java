@@ -46,21 +46,25 @@ public final class FailoverClusteredService implements ClusteredService
         this.roleRef = roleRef;
     }
 
+    @Override
     public void onStart(final Cluster cluster, final Image snapshotImage)
     {
         this.cluster = cluster;
     }
 
+    @Override
     public void onSessionOpen(final ClientSession session, final long timestamp)
     {
         expectedSequenceBySessionId.put(session.id(), 0);
     }
 
+    @Override
     public void onSessionClose(final ClientSession session, final long timestamp, final CloseReason closeReason)
     {
         expectedSequenceBySessionId.remove(session.id());
     }
 
+    @Override
     public void onSessionMessage(
         final ClientSession session,
         final long timestamp,
@@ -142,19 +146,23 @@ public final class FailoverClusteredService implements ClusteredService
         bufferClaim.commit();
     }
 
+    @Override
     public void onTimerEvent(final long correlationId, final long timestamp)
     {
     }
 
+    @Override
     public void onTakeSnapshot(final ExclusivePublication snapshotPublication)
     {
     }
 
+    @Override
     public void onRoleChange(final Cluster.Role newRole)
     {
         roleRef.set(newRole);
     }
 
+    @Override
     public void onTerminate(final Cluster cluster)
     {
         roleRef.set(null);

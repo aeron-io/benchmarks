@@ -87,6 +87,7 @@ public final class ArchiveNode implements AutoCloseable, Runnable
         aeronArchive.startRecording(channel, recordStreamId, LOCAL, true);
     }
 
+    @Override
     public void run()
     {
         awaitConnected(
@@ -99,6 +100,7 @@ public final class ArchiveNode implements AutoCloseable, Runnable
         pipeMessages(subscription, publication, running);
     }
 
+    @Override
     public void close()
     {
         closeAll(publication, subscription);

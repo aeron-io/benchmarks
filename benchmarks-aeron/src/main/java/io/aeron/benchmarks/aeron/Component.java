@@ -53,6 +53,7 @@ public final class Component<T extends AutoCloseable> implements AutoCloseable
         }
     }
 
+    @Override
     public void close()
     {
         lock.lock();

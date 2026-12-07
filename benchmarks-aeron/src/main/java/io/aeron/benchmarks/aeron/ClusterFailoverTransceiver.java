@@ -53,6 +53,7 @@ public final class ClusterFailoverTransceiver implements FailoverTransceiver, Eg
         this.aeronClusterContext = aeronClusterContext.egressListener(this);
     }
 
+    @Override
     public void init(final Configuration configuration, final FailoverListener listener)
     {
         logsDir = configuration.logsDir();
@@ -83,11 +84,13 @@ public final class ClusterFailoverTransceiver implements FailoverTransceiver, Eg
         listener.onConnected(aeronCluster.clusterSessionId(), aeronCluster.leaderMemberId());
     }
 
+    @Override
     public int receive()
     {
         return aeronCluster.pollEgress();
     }
 
+    @Override
     public boolean trySendEcho(final int sequence, final long timestamp)
     {
         final AeronCluster aeronCluster = this.aeronCluster;
@@ -111,6 +114,7 @@ public final class ClusterFailoverTransceiver implements FailoverTransceiver, Eg
         return false;
     }
 
+    @Override
     public void sendSync(final int expectedSequence)
     {
         final AeronCluster aeronCluster = this.aeronCluster;
@@ -139,6 +143,7 @@ public final class ClusterFailoverTransceiver implements FailoverTransceiver, Eg
         }
     }
 
+    @Override
     public void onMessage(
         final long clusterSessionId,
         final long clusterTimestamp,
@@ -163,6 +168,7 @@ public final class ClusterFailoverTransceiver implements FailoverTransceiver, Eg
         }
     }
 
+    @Override
     public void onSessionEvent(
         final long correlationId,
         final long clusterSessionId,
@@ -177,6 +183,7 @@ public final class ClusterFailoverTransceiver implements FailoverTransceiver, Eg
         }
     }
 
+    @Override
     public void onNewLeader(
         final long clusterSessionId,
         final long leadershipTermId,
@@ -186,6 +193,7 @@ public final class ClusterFailoverTransceiver implements FailoverTransceiver, Eg
         listener.onNewLeader(leaderMemberId);
     }
 
+    @Override
     public void close()
     {
         if (aeronCluster != null)

@@ -245,11 +245,13 @@ class PersistedHistogramTest
 
     private static final class SingleHistogramFactory implements Function<Path, PersistedHistogram>
     {
+        @Override
         public PersistedHistogram apply(final Path path)
         {
             return new SinglePersistedHistogram(new Histogram(3));
         }
 
+        @Override
         public String toString()
         {
             return "Single";
@@ -258,11 +260,13 @@ class PersistedHistogramTest
 
     private static final class LoggingHistogramFactory implements Function<Path, PersistedHistogram>
     {
+        @Override
         public PersistedHistogram apply(final Path path)
         {
             return new LoggingPersistedHistogram(path, "test", new SingleWriterRecorder(3));
         }
 
+        @Override
         public String toString()
         {
             return "Logged";

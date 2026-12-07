@@ -55,11 +55,13 @@ import static io.aeron.benchmarks.aeron.AeronUtil.*;
 
 class EchoTest extends AbstractTest<MediaDriver, Aeron, EchoMessageTransceiver, EchoNode>
 {
+    @Override
     protected EchoNode createNode(final AtomicBoolean running, final MediaDriver mediaDriver, final Aeron aeron)
     {
         return new EchoNode(running, mediaDriver, aeron, false, 0);
     }
 
+    @Override
     protected MediaDriver createDriver()
     {
         return launchDriver(new MediaDriver.Context().threadingMode(ThreadingMode.SHARED));
@@ -72,6 +74,7 @@ class EchoTest extends AbstractTest<MediaDriver, Aeron, EchoMessageTransceiver, 
             .spiesSimulateConnection(true));
     }
 
+    @Override
     protected Aeron connectToDriver()
     {
         return connectToDriver(CommonContext.AERON_DIR_PROP_DEFAULT);
@@ -84,11 +87,13 @@ class EchoTest extends AbstractTest<MediaDriver, Aeron, EchoMessageTransceiver, 
             .errorHandler(new RethrowingErrorHandler()));
     }
 
+    @Override
     protected Class<EchoMessageTransceiver> messageTransceiverClass()
     {
         return EchoMessageTransceiver.class;
     }
 
+    @Override
     protected EchoMessageTransceiver createMessageTransceiver(
         final NanoClock nanoClock,
         final ValueRecorder valueRecorder,
