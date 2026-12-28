@@ -91,7 +91,7 @@ public class KafkaMessageTransceiver extends MessageTransceiver
     @Override
     public void init(final Configuration configuration)
     {
-        createTopic(configuration);
+        createTopic();
         initConsumer();
         initProducer();
 
@@ -118,7 +118,7 @@ public class KafkaMessageTransceiver extends MessageTransceiver
         receiverBuffer = new UnsafeBuffer(new byte[payloadLength]);
     }
 
-    private void createTopic(final Configuration configuration)
+    private void createTopic()
     {
         topic = UUID.randomUUID().toString();
 
