@@ -177,7 +177,7 @@ public class ManyToOneRingBufferBenchmark
         final RingBuffer ringBuffer = state.ringBuffer;
         final UnsafeBuffer tempBuffer = state.tempBuffer;
 
-        for (final Integer value : state.values)
+        for (final int value : state.values)
         {
             tempBuffer.putInt(0, value);
             while (!ringBuffer.write(1, tempBuffer, 0, BitUtil.SIZE_OF_INT))
