@@ -320,12 +320,14 @@ public final class FailoverTestRig implements FailoverListener
         return 0;
     }
 
+    @Override
     public void onConnected(final long sessionId, final int leaderMemberId)
     {
         this.leaderMemberId = leaderMemberId;
         out.println("Established session " + sessionId + " with leader node " + leaderMemberId);
     }
 
+    @Override
     public void onEchoMessage(final int sequence, final long timestamp)
     {
         final long now = clock.nanoTime();
@@ -344,6 +346,7 @@ public final class FailoverTestRig implements FailoverListener
         valueRecorder.recordValue(latencyNs);
     }
 
+    @Override
     public void onSyncMessage(final int expectedSequence)
     {
         final int diff = sendPosition - expectedSequence;
@@ -358,6 +361,7 @@ public final class FailoverTestRig implements FailoverListener
         }
     }
 
+    @Override
     public void onNewLeader(final int leaderMemberId)
     {
         final long lastAckAt = ackPosition > 0 ? ackTimestamps[ackPosition - 1] : 0;

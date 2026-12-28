@@ -41,6 +41,7 @@ class LiveRecordingTest extends
     private File archiveDir;
 
     @BeforeEach
+    @Override
     void before()
     {
         setProperty(RECORDING_EVENTS_ENABLED_PROP_NAME, "true");
@@ -53,6 +54,7 @@ class LiveRecordingTest extends
     }
 
     @AfterEach
+    @Override
     void after()
     {
         clearProperty(RECORDING_EVENTS_ENABLED_PROP_NAME);
@@ -63,12 +65,14 @@ class LiveRecordingTest extends
         IoUtil.delete(archiveDir, true);
     }
 
+    @Override
     protected EchoNode createNode(
         final AtomicBoolean running, final ArchivingMediaDriver archivingMediaDriver, final AeronArchive aeronArchive)
     {
         return new EchoNode(running, null, aeronArchive.context().aeron(), false, 0);
     }
 
+    @Override
     protected ArchivingMediaDriver createDriver()
     {
         final ArchivingMediaDriver driver = launchArchiveWithEmbeddedDriver();
@@ -76,16 +80,19 @@ class LiveRecordingTest extends
         return driver;
     }
 
+    @Override
     protected AeronArchive connectToDriver()
     {
         return connect(new AeronArchive.Context().errorHandler(new RethrowingErrorHandler()));
     }
 
+    @Override
     protected Class<LiveRecordingMessageTransceiver> messageTransceiverClass()
     {
         return LiveRecordingMessageTransceiver.class;
     }
 
+    @Override
     protected LiveRecordingMessageTransceiver createMessageTransceiver(
         final NanoClock nanoClock,
         final ValueRecorder valueRecorder,

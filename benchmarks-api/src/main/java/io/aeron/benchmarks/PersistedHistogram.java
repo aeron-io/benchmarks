@@ -103,6 +103,7 @@ public interface PersistedHistogram extends AutoCloseable
     /**
      * {@inheritDoc}
      */
+    @Override
     void close();
 
     static Path saveHistogramToFile(

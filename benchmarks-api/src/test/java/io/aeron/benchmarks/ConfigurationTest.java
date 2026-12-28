@@ -695,19 +695,23 @@ class ConfigurationTest
             super(clock, valueRecorder);
         }
 
+        @Override
         public void init(final Configuration configuration)
         {
         }
 
+        @Override
         public void destroy()
         {
         }
 
+        @Override
         public int send(final int messageRate, final int messageLength, final long timestamp, final long checksum)
         {
             return 0;
         }
 
+        @Override
         public void receive()
         {
         }

@@ -120,6 +120,7 @@ public class ManyToOneRingBufferBenchmark
             this.responseQueues = responseQueues;
         }
 
+        @Override
         public void run()
         {
             while (true)
@@ -132,6 +133,7 @@ public class ManyToOneRingBufferBenchmark
             }
         }
 
+        @Override
         public void onMessage(final int msgTypeId, final MutableDirectBuffer buffer, final int index, final int length)
         {
             final int value = buffer.getInt(index);
