@@ -108,6 +108,9 @@ public class KafkaMessageTransceiver extends MessageTransceiver
                 ThreadLocalRandom.current().nextBytes(bytes);
                 key = bytes;
                 break;
+
+            case RANDOM:
+                break;
         }
 
         final int payloadLength = configuration.messageLength();
