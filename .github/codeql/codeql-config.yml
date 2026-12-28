@@ -1,0 +1,4 @@
+name: "Benchmarks CodeQL Scanning"
+
+queries:
+  - uses: security-and-quality
