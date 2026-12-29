@@ -168,7 +168,8 @@ public final class ClusterNode
         if (type == Type.FAILOVER)
         {
             final String hostname = getRequiredProperty(FAILOVER_CONTROL_SERVER_HOSTNAME_PROP_NAME);
-            final int port = Integer.parseInt(getRequiredProperty(FAILOVER_CONTROL_SERVER_PORT_PROP_NAME));
+            final int port = AeronUtil.parseInt(
+                FAILOVER_CONTROL_SERVER_PORT_PROP_NAME, getRequiredProperty(FAILOVER_CONTROL_SERVER_PORT_PROP_NAME));
 
             final FailoverControlServer failoverControlServer = new FailoverControlServer(
                 hostname,

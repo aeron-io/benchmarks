@@ -180,7 +180,7 @@ public final class AeronUtil
             return 77777;
         }
 
-        return Integer.parseInt(property);
+        return parseInt(DESTINATION_STREAM_PROP_NAME, property);
     }
 
     public static String sourceChannel()
@@ -202,7 +202,7 @@ public final class AeronUtil
             return 55555;
         }
 
-        return Integer.parseInt(property);
+        return parseInt(SOURCE_STREAM_PROP_NAME, property);
     }
 
     public static String recordChannel()
@@ -222,7 +222,7 @@ public final class AeronUtil
         {
             return 99999;
         }
-        return Integer.parseInt(property);
+        return parseInt(RECORD_STREAM_PROP_NAME, property);
     }
 
     public static String replayChannel()
@@ -244,7 +244,20 @@ public final class AeronUtil
             return 88888;
         }
 
-        return Integer.parseInt(property);
+        return parseInt(REPLAY_STREAM_PROP_NAME, property);
+    }
+
+    static int parseInt(final String propName, final String value)
+    {
+        try
+        {
+            return Integer.parseInt(value);
+        }
+        catch (final NumberFormatException ex)
+        {
+            throw new IllegalArgumentException(
+                "non-integer value for property '" + propName + "', cause: " + ex.getMessage(), ex);
+        }
     }
 
     public static boolean embeddedMediaDriver()
