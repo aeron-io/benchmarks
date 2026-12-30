@@ -88,6 +88,8 @@ jobs:
         with:
           patterns: |
             -cppbuild/**
+            -**/generated/**
+            -**/*Test.java:java/uncaught-number-format-exception
           input: sarif-results/${{ matrix.language }}.sarif
           output: sarif-results/${{ matrix.language }}.sarif
 
