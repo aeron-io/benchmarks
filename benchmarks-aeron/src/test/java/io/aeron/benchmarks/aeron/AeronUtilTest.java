@@ -33,6 +33,7 @@ import org.agrona.concurrent.status.AtomicCounter;
 import org.agrona.concurrent.status.CountersManager;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.function.Executable;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -200,6 +201,15 @@ class AeronUtilTest
         {
             System.clearProperty(CONNECTION_TIMEOUT_PROP_NAME);
         }
+    }
+
+    @Test
+    void shouldNameThePropertyIfStreamIdIsNotAnInteger()
+    {
+        assertInvalidStreamId(DESTINATION_STREAM_PROP_NAME, AeronUtil::destinationStreamId);
+        assertInvalidStreamId(SOURCE_STREAM_PROP_NAME, AeronUtil::sourceStreamId);
+        assertInvalidStreamId(RECORD_STREAM_PROP_NAME, AeronUtil::recordStream);
+        assertInvalidStreamId(REPLAY_STREAM_PROP_NAME, AeronUtil::replayStreamId);
     }
 
     @ParameterizedTest
@@ -617,5 +627,16 @@ class AeronUtilTest
                 throw new IllegalArgumentException("Unable to find build.gradle");
             }
         }
+    }
+
+    private static void assertInvalidStreamId(final String propName, final Executable streamId)
+    {
+        setProperty(propName, "abc");
+
+        final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, streamId);
+
+        assertEquals(
+            "non-integer value for property '" + propName + "', cause: For input string: \"abc\"",
+            exception.getMessage());
     }
 }

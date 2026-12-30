@@ -256,6 +256,7 @@ static void BM_AeronExclusiveIpcBenchmark(benchmark::State &state)
 
     Burster<ExclusivePublication> burster(burstLength, 0, sharedState.publication, &sharedState.responseQueues[0]);
 
+    // codeql[cpp/unused-local-variable]
     for (auto _ : state)
     {
         burster.sendBurst();

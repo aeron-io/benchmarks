@@ -165,33 +165,28 @@ public class ClusterMessageTransceiver extends MessageTransceiver implements Egr
         final BufferClaim bufferClaim = this.bufferClaim;
         for (int i = 0; i < numberOfMessages; i++)
         {
-            long result;
             int retryCount = SEND_ATTEMPTS;
-            while (retryCount > 0)
+            long result;
+            while ((result = aeronCluster.tryClaim(messageLength, bufferClaim)) < 0)
             {
-                result = aeronCluster.tryClaim(messageLength, bufferClaim);
-                if (result < 0)
+                if (checkPublicationResult(result, idleStrategy))
                 {
-                    if (checkPublicationResult(result, idleStrategy))
-                    {
-                        continue;
-                    }
-                    if (0 == --retryCount)
-                    {
-                        return count;
-                    }
+                    continue;
                 }
-                else
+
+                if (0 == --retryCount)
                 {
-                    final MutableDirectBuffer buffer = bufferClaim.buffer();
-                    final int msgOffset = bufferClaim.offset() + AeronCluster.SESSION_HEADER_LENGTH;
-                    buffer.putLong(msgOffset, timestamp, LITTLE_ENDIAN);
-                    buffer.putLong(msgOffset + messageLength - SIZE_OF_LONG, checksum, LITTLE_ENDIAN);
-                    bufferClaim.commit();
-                    count++;
-                    break;
+                    return count;
                 }
             }
+
+            final MutableDirectBuffer buffer = bufferClaim.buffer();
+            final int msgOffset = bufferClaim.offset() + AeronCluster.SESSION_HEADER_LENGTH;
+            buffer.putLong(msgOffset, timestamp, LITTLE_ENDIAN);
+            buffer.putLong(msgOffset + messageLength - SIZE_OF_LONG, checksum, LITTLE_ENDIAN);
+            bufferClaim.commit();
+
+            count++;
         }
 
         return count;
@@ -208,28 +203,22 @@ public class ClusterMessageTransceiver extends MessageTransceiver implements Egr
 
         for (int i = 0; i < numberOfMessages; i++)
         {
-            long result;
             int retryCount = SEND_ATTEMPTS;
-            while (retryCount > 0)
+            long result;
+            while ((result = aeronCluster.offer(buffer, 0, messageLength)) < 0)
             {
-                result = aeronCluster.offer(buffer, 0, messageLength);
-                if (result < 0)
+                if (checkPublicationResult(result, idleStrategy))
                 {
-                    if (checkPublicationResult(result, idleStrategy))
-                    {
-                        continue;
-                    }
-                    if (0 == --retryCount)
-                    {
-                        return count;
-                    }
+                    continue;
                 }
-                else
+
+                if (0 == --retryCount)
                 {
-                    count++;
-                    break;
+                    return count;
                 }
             }
+
+            count++;
         }
 
         return count;

@@ -164,6 +164,7 @@ public final class LiveRecordingMessageTransceiver extends MessageTransceiver im
         if (recordingPositionConsumed == recordingPosition)
         {
             recordingEventsAdapter.poll();
+            // codeql[java/constant-comparison]
             if (recordingPositionConsumed == recordingPosition)
             {
                 return; // no new recording events
